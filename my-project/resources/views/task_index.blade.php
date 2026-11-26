@@ -94,24 +94,26 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>1</td>
-                <td>サンプル1</td>
-                <td>2026-06-01</td>
-                <td><span class="badge badge-done">済</span></td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>サンプル2</td>
-                <td>2026-06-05</td>
-                <td><span class="badge badge-ok">可</span></td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>サンプル3</td>
-                <td>2026-06-10</td>
-                <td><span class="badge badge-ng">不可</span></td>
-            </tr>
+            @forelse ($tasks as $task)
+                <tr>
+                    <td>{{ $task->id }}</td>
+                    <td>{{ $task->task_name }}</td>
+                    <td>{{ $task->due_date }}</td>
+                    <td>
+                        @if ($task->status === '済')
+                            <span class="badge badge-done">済</span>
+                        @elseif ($task->status === '不可')
+                            <span class="badge badge-ng">不可</span>
+                        @else
+                            <span class="badge badge-ok">{{ $task->status }}</span>
+                        @endif
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="4" style="text-align: center; color: #64748b;">タスクはまだ登録されていません</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 
