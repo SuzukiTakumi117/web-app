@@ -60,6 +60,16 @@
         .badge-ok { background-color: #dbeafe; color: #1d4ed8; }   /* 可 */
         .badge-ng { background-color: #fee2e2; color: #b91c1c; }   /* 不可（要確認など） */
 
+        .status-select {
+            padding: 4px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #1e293b;
+            background-color: #ffffff;
+            cursor: pointer;
+        }
+
         .btn-create {
             display: block;
             width: 100%;
@@ -88,9 +98,9 @@
         <thead>
             <tr>
                 <th style="width: 10%;">No.</th>
-                <th style="width: 45%;">内容</th>
-                <th style="width: 25%;">期限</th>
-                <th style="width: 20%;">状態</th>
+                <th style="width: 40%;">内容</th>
+                <th style="width: 22%;">期限</th>
+                <th style="width: 28%;">状態</th>
             </tr>
         </thead>
         <tbody>
@@ -100,13 +110,25 @@
                     <td>{{ $task->task_name }}</td>
                     <td>{{ $task->due_date }}</td>
                     <td>
-                        @if ($task->status === '済')
-                            <span class="badge badge-done">済</span>
-                        @elseif ($task->status === '不可')
-                            <span class="badge badge-ng">不可</span>
-                        @else
-                            <span class="badge badge-ok">{{ $task->status }}</span>
-                        @endif
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            @if ($task->status === '済')
+                                <span class="badge badge-done">済</span>
+                            @elseif ($task->status === '不可')
+                                <span class="badge badge-ng">不可</span>
+                            @else
+                                <span class="badge badge-ok">{{ $task->status }}</span>
+                            @endif
+
+                            <form action="/task/{{ $task->id }}/status" method="POST" style="margin: 0;">
+                                @csrf
+                                @method('PATCH')
+                                <select name="status" class="status-select" onchange="this.form.submit()">
+                                    <option value="可" {{ $task->status === '可' ? 'selected' : '' }}>可</option>
+                                    <option value="不可" {{ $task->status === '不可' ? 'selected' : '' }}>不可</option>
+                                    <option value="済" {{ $task->status === '済' ? 'selected' : '' }}>済</option>
+                                </select>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty
